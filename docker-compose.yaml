@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  redis-service:
+    image: redis:latest
+    container_name: redis_server
+    ports:
+      - "6379:6379"
+    # Optional: Use a volume for data persistence
+    volumes:
+      - redis-data:/data
+  url-shortener:
+    build: .
+    container_name: url-shortener
+    depends_on:
+      - redis-service
+    # The Go app can now connect to Redis using the service name 'redis' as the hostname
+    environment:
+      - REDIS_ADDR=redis-service:6379"
+    ports:
+      - "8000:8000"
